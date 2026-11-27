@@ -49,7 +49,7 @@ FONT_PATH = str(Path(__file__).with_name("assets") / "NotoSans-Credits-Regular.t
 MUSIC_CREDITS = (
     "Jorge Fuentes, The Noble Demon, Tobbeh99 Music, Erik Hose, "
     "Francisco Relano, TheWanderingNight, Nostalgames_XP, "
-    "WSPursuer, Good Knight Productions, Linqued, Eithereor, Patricio Herrera"
+    "WSPursuer, Good Knight Productions, Linqued, Eithereor, DavSound"
 )
 
 SPECIAL_THANKS = "Special thanks: Franco Carovano (SuXei999)"

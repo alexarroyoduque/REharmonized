@@ -60,7 +60,7 @@ File/ROM CRC32: 53F44649
 | 05 | successor of fate (Juste Belmont's theme) | Jorge Fuentes |
 | 06 | offense and defense - marble corridor | Linqued |
 | 07 | approach to despair - shrine of the apostates | Jorge Fuentes |
-| 08 | luminous caverns | Jorge Fuentes |
+| 08 | luminous caverns | DavSound |
 | 09 | skeleton den - cave of skeletons | Jorge Fuentes |
 | 10 | chapel of dissonance | Jorge Fuentes |
 | 11 | clock tower casualty | Linqued |
@@ -80,10 +80,10 @@ File/ROM CRC32: 53F44649
 | 25 | knight head | Francisco Relaño Peña |
 | 26 | VK2K2 - Vampire Killer 2002 | Jorge Fuentes |
 | 27 | game over Simon | Castlevania III: Dracula's Curse - VRC6 |
-| 28 | I'll sell at my place (Mechant's theme) | WSPursuer |
+| 28 | I'll sell at my place (Mechant's theme) | DavSound |
 | 29 | Maxim Kischine's theme | Jorge Fuentes |
 | 30 | epilogue 2 (Lydie Erlanger's theme, variation) | TheWanderingNight |
-| 31 | the item collection room | Nostalgames_XP (Forro tribute) |
+| 31 | the item collection room | DavSound |
 
 ## Credits
 AlexArroyoDuque
@@ -117,11 +117,6 @@ https://youtu.be/Sht2rVI7F_w?si=PN12uiUF2yt1S9La
 TheWanderingNight
 https://youtu.be/taMAxjqEt4o?si=6ibJ9sYgcs9N1Al-
 
-Nostalgames_XP
-https://youtu.be/ywoTWwMBl_M?si=HCAmEwI0YPzwFUEr&t=3874
-
-https://youtu.be/LVbmQXmpP8c?si=lJXYdGTGUCFtw2GP
-
 WSPursuer
 https://youtu.be/gi74xmfdlcs?si=mFowT4Pje0LHyO8e
 
@@ -131,8 +126,8 @@ https://youtu.be/jVrqvykS5HY?si=VNCFAH1rqFuW0lt2
 Linqued Music
 https://youtu.be/mh4EBsRaORM?si=95WEfZRRHZe5SP9I
 
-Patricio Herrera
-https://youtu.be/f178Y09LFgA?si=QMfWgk_VDlm_WhvP
+DavSound
+https://www.youtube.com/live/zDR1lwr767I?si=am5NaslAEo6mrwAg&t=6336
 
 Eithereor
 https://www.vgmuseum.com/mrp/multi/mp3s-eithereor.htm
