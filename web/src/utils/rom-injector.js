@@ -76,7 +76,7 @@ export async function injectSongsToRom(
 
         // Config line: SONG_ID WAV_PATH TEMPO [VOLUME]
         const tempo = sel.tempo === 'auto' ? 'auto' : sel.tempo;
-        const volume = sel.volume || 'auto';
+        const volume = sel.volume === '' || sel.volume == null ? 'auto' : sel.volume;
         const loopStart = sel.loopStart || '';
         const crossfade = sel.crossfade || '';
         if (crossfade && (!loopStart || Number(loopStart) <= 0)) {

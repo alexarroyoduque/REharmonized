@@ -83,6 +83,13 @@ try {
   assert.equal(await page.locator('song-item input[value=none]:checked').count(), 31);
   await page.locator('song-item input[value=custom]').first().check();
   assert.equal(await page.locator('song-item input[type=file]').count(), 1);
+  const volumeInput = page.locator('song-item input[id^="volume-"]').first();
+  await volumeInput.fill('0');
+  await volumeInput.press('Tab');
+  assert.equal((await page.locator('song-list').evaluate((element) => element.getSelections()[0])).volume, '0');
+  await volumeInput.fill('');
+  await volumeInput.press('Tab');
+  assert.equal((await page.locator('song-list').evaluate((element) => element.getSelections()[0])).volume, '');
   const loopStartInput = page.locator('song-item input[id^="loop-start-"]').first();
   const crossfadeInput = page.locator('song-item input[id^="crossfade-"]').first();
   assert.equal(await crossfadeInput.isDisabled(), true);

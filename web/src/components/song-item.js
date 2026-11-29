@@ -337,7 +337,7 @@ class SongItem extends LitElement {
     this.mode = 'none';
     this.customWav = null;
     this.customTempo = 'auto';
-    this.customVolume = '0.4';
+    this.customVolume = '';
       this.customLoopStart = '';
       this.customCrossfade = '';
     this.showCustomFields = false;
@@ -437,14 +437,14 @@ class SongItem extends LitElement {
                     <input
                       type="number"
                       id="volume-${this.song.id}"
-                      min="0.01"
+                      min="0"
                       max="1"
                       step="0.01"
                       placeholder="0.4"
                       .value=${this.customVolume}
                       @change=${this._handleVolumeChange}
                     />
-                    <div class="file-name">Default: 0.4 (range: 0.01–1)</div>
+                    <div class="file-name">Blank = auto (0.4); 0 = off (range: 0–1)</div>
                   </div>
                 </div>
 
@@ -634,13 +634,13 @@ class SongItem extends LitElement {
 
     if (value === '') {
       input.setCustomValidity('');
-      this.customVolume = '0.4';
+      this.customVolume = '';
       return;
     }
 
     const volume = Number(value);
-    if (!Number.isFinite(volume) || volume < 0.01 || volume > 1) {
-      input.setCustomValidity('Volume must be between 0.01 and 1.');
+    if (!Number.isFinite(volume) || volume < 0 || volume > 1) {
+      input.setCustomValidity('Volume must be between 0 and 1.');
       input.reportValidity();
       input.value = this.customVolume;
       return;
