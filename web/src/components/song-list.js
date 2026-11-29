@@ -173,6 +173,7 @@ class SongList extends LitElement {
 
   /**
    * Collect all song selections (mode, wav files, tempos, volumes)
+    * Collect all song selections (mode, WAV, tempo, volume, and loop settings)
    * Called by app.js when applying REharmonized
    */
   getSelections() {
@@ -186,6 +187,8 @@ class SongList extends LitElement {
         wav_file: item.customWav,
         tempo: item.customTempo,
         volume: item.customVolume,
+        loopStart: item.customLoopStart,
+        crossfade: item.customCrossfade,
       });
     });
 

@@ -9,10 +9,14 @@ class SongItem extends LitElement {
     customWav: { type: Object },
     customTempo: { type: String }, // 'auto' or number
     customVolume: { type: String }, // decimal string
+    customLoopStart: { type: String },
+    customCrossfade: { type: String },
     showCustomFields: { type: Boolean },
     suggestionsLoading: { type: Boolean },
     suggestions: { type: Array },
     tempoInfoOpen: { type: Boolean },
+    loopInfoOpen: { type: Boolean },
+    crossfadeInfoOpen: { type: Boolean },
   };
 
   static styles = css`
@@ -117,6 +121,19 @@ class SongItem extends LitElement {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .field-info .tempo-info-button {
+      width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
     }
 
     .field-group label {
@@ -321,10 +338,14 @@ class SongItem extends LitElement {
     this.customWav = null;
     this.customTempo = 'auto';
     this.customVolume = '0.4';
+      this.customLoopStart = '';
+      this.customCrossfade = '';
     this.showCustomFields = false;
     this.suggestionsLoading = false;
     this.suggestions = [];
     this.tempoInfoOpen = false;
+    this.loopInfoOpen = false;
+    this.crossfadeInfoOpen = false;
   }
 
   render() {
@@ -427,6 +448,77 @@ class SongItem extends LitElement {
                   </div>
                 </div>
 
+                <div class="field-row">
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="loop-start-${this.song.id}">Loop start (seconds)</label>
+                      <div class="tempo-info field-info">
+                        <button
+                          class="tempo-info-button"
+                          type="button"
+                          aria-label="About loop start"
+                          aria-expanded=${this.loopInfoOpen ? 'true' : 'false'}
+                          aria-describedby=${this.loopInfoOpen ? `loop-start-info-${this.song.id}` : ''}
+                          @click=${this._toggleLoopInfo}
+                          @keydown=${this._handleLoopInfoKeydown}
+                        >
+                          <span aria-hidden="true">i</span>
+                        </button>
+                        ${this.loopInfoOpen
+                          ? html`<div class="tempo-tooltip" id="loop-start-info-${this.song.id}" role="tooltip">
+                              Audio before this time plays once. The repeating loop starts at this point.
+                            </div>`
+                          : ''}
+                      </div>
+                    </div>
+                    <input
+                      type="number"
+                      id="loop-start-${this.song.id}"
+                      min="0.001"
+                      step="0.001"
+                      placeholder="Optional"
+                      .value=${this.customLoopStart}
+                      @change=${this._handleLoopStartChange}
+                    />
+                    <div class="file-name">Optional; &gt; 0s</div>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="crossfade-${this.song.id}">Crossfade (seconds)</label>
+                      <div class="tempo-info field-info">
+                        <button
+                          class="tempo-info-button"
+                          type="button"
+                          aria-label="About crossfade"
+                          aria-expanded=${this.crossfadeInfoOpen ? 'true' : 'false'}
+                          aria-describedby=${this.crossfadeInfoOpen ? `crossfade-info-${this.song.id}` : ''}
+                          @click=${this._toggleCrossfadeInfo}
+                          @keydown=${this._handleCrossfadeInfoKeydown}
+                        >
+                          <span aria-hidden="true">i</span>
+                        </button>
+                        ${this.crossfadeInfoOpen
+                          ? html`<div class="tempo-tooltip" id="crossfade-info-${this.song.id}" role="tooltip">
+                              Smooths the loop transition for this many seconds. Requires a loop start.
+                            </div>`
+                          : ''}
+                      </div>
+                    </div>
+                    <input
+                      type="number"
+                      id="crossfade-${this.song.id}"
+                      min="0"
+                      step="0.01"
+                      placeholder="Optional"
+                      .value=${this.customCrossfade}
+                      ?disabled=${!this.customLoopStart}
+                      @change=${this._handleCrossfadeChange}
+                    />
+                    <div class="file-name">Optional; only available with a loop start</div>
+                  </div>
+                </div>
+
                 <div class="suggest-actions">
                   <button class="suggest-btn" @click=${this._suggestTempos} ?disabled=${!this.customWav || this.suggestionsLoading}>
                     ${this.suggestionsLoading ? html`<span class="spinner"></span>` : ''} SUGGEST TEMPOS
@@ -472,6 +564,8 @@ class SongItem extends LitElement {
     this.mode = e.target.value;
     this.showCustomFields = this.mode === 'custom';
     this.tempoInfoOpen = false;
+    this.loopInfoOpen = false;
+    this.crossfadeInfoOpen = false;
     this.dispatchEvent(new CustomEvent('mode-changed', {
       bubbles: true,
       composed: true,
@@ -482,9 +576,29 @@ class SongItem extends LitElement {
     this.tempoInfoOpen = !this.tempoInfoOpen;
   }
 
+  _toggleLoopInfo() {
+    this.loopInfoOpen = !this.loopInfoOpen;
+  }
+
+  _toggleCrossfadeInfo() {
+    this.crossfadeInfoOpen = !this.crossfadeInfoOpen;
+  }
+
   _handleTempoInfoKeydown(e) {
     if (e.key === 'Escape') {
       this.tempoInfoOpen = false;
+    }
+  }
+
+  _handleLoopInfoKeydown(e) {
+    if (e.key === 'Escape') {
+      this.loopInfoOpen = false;
+    }
+  }
+
+  _handleCrossfadeInfoKeydown(e) {
+    if (e.key === 'Escape') {
+      this.crossfadeInfoOpen = false;
     }
   }
 
@@ -534,6 +648,57 @@ class SongItem extends LitElement {
 
     input.setCustomValidity('');
     this.customVolume = value;
+  }
+
+  _handleLoopStartChange(e) {
+    const input = e.target;
+    const value = input.value;
+
+    if (value === '') {
+      input.setCustomValidity('');
+      this.customLoopStart = '';
+      this.customCrossfade = '';
+      return;
+    }
+
+    const loopStart = Number(value);
+    if (!Number.isFinite(loopStart) || loopStart <= 0) {
+      input.setCustomValidity('Loop start must be greater than zero.');
+      input.reportValidity();
+      input.value = this.customLoopStart;
+      return;
+    }
+
+    input.setCustomValidity('');
+    this.customLoopStart = value;
+  }
+
+  _handleCrossfadeChange(e) {
+    const input = e.target;
+    const value = input.value;
+
+    if (!this.customLoopStart) {
+      this.customCrossfade = '';
+      input.value = '';
+      return;
+    }
+
+    if (value === '') {
+      input.setCustomValidity('');
+      this.customCrossfade = '';
+      return;
+    }
+
+    const crossfade = Number(value);
+    if (!Number.isFinite(crossfade) || crossfade < 0) {
+      input.setCustomValidity('Crossfade must be zero or greater.');
+      input.reportValidity();
+      input.value = this.customCrossfade;
+      return;
+    }
+
+    input.setCustomValidity('');
+    this.customCrossfade = value;
   }
 
   async _suggestTempos() {

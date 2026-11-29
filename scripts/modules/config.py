@@ -109,7 +109,7 @@ def parse_config(path: Path) -> list[tuple[int, Path, int | None, float | None, 
         target_rms: float | None
         if norm_field.lower() == "auto":
             target_rms = None  # -> DEFAULT_TARGET_RMS at use site
-        elif norm_field.lower() == "off":
+        elif norm_field.lower() in {"off", "0"}:
             target_rms = 0.0  # sentinel: no gain at all
         else:
             try:

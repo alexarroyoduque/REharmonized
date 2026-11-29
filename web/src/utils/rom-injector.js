@@ -35,7 +35,7 @@ async function loadReharmonizedPresets() {
  *
  * @param {Blob} romFile - Original ROM file
  * @param {string} romFileName - ROM filename (for naming output)
- * @param {Array} selections - Array of {song_id, mode, wav_file, tempo, volume}
+ * @param {Array} selections - Array of song settings including optional loopStart and crossfade
  * @param {function} onProgress - Callback: (message, progress) where progress is 0-100
  * @returns {Promise<Blob>} The injected ROM file
  */
@@ -77,7 +77,16 @@ export async function injectSongsToRom(
         // Config line: SONG_ID WAV_PATH TEMPO [VOLUME]
         const tempo = sel.tempo === 'auto' ? 'auto' : sel.tempo;
         const volume = sel.volume || 'auto';
-        configLines.push(`${songId}\t${wavPath}\t${tempo}\t${volume}`);
+        const loopStart = sel.loopStart || '';
+        const crossfade = sel.crossfade || '';
+        if (crossfade && (!loopStart || Number(loopStart) <= 0)) {
+          throw new Error(`Song ${songId}: crossfade requires a loop start greater than zero.`);
+        }
+        const fields = [songId, wavPath, tempo, volume];
+        if (Number(loopStart) > 0) {
+          fields.push(loopStart, crossfade || '0');
+        }
+        configLines.push(fields.join('\t'));
 
         console.log(
           `[Injector] Song ${songId}: ${sel.wav_file.name} (${(wavBytes.length / 1024).toFixed(1)} KB)`

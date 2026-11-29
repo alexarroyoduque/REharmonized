@@ -98,9 +98,9 @@ def inject_songs(
         mono, src_rate = base.read_wav_mono_float(wav_path)
         resampled = base.resample_linear(mono, src_rate, base.DEFAULT_SAMPLE_RATE)
         if target_rms > 0.0:
-            resampled, gain, limited_pct = base.normalize_loudness(resampled, target_rms=target_rms)
+            resampled, gain = base.normalize_loudness(resampled, target_rms=target_rms)
         else:
-            gain, limited_pct = 1.0, 0.0
+            gain = 1.0
         try:
             resampled, native_loop_start_s = apply_loop_crossfade(
                 resampled, base.DEFAULT_SAMPLE_RATE, loop_start_s, crossfade_s,
@@ -156,8 +156,7 @@ def inject_songs(
         else:
             print(f"tempo=0x{tempo:02X}  holds={num_holds} ({hold_s:.3f}s, gap {hold_s - duration_s:+.3f}s)")
         if gain != 1.0:
-            print(f"    normalized: RMS gain x{gain:.2f}", end="")
-            print(f", {limited_pct:.1f}% samples soft-limited" if limited_pct > 0 else "")
+            print(f"    normalized: RMS gain x{gain:.2f}")
         if suggest_gaps and loop_start_s == 0:
             print("    Suggestions (one closest match per target gap):")
             for sug_target, sug_tempo, sug_holds, sug_actual, sug_gap in base.suggest_tempos(duration_s, suggest_gaps):

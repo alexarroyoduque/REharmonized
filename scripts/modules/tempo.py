@@ -9,7 +9,10 @@ PPQN = 24            # ticks per beat
 MAX_WAIT_TICKS = 96  # ticks represented by the 0xB0 hold/wait opcode
 
 
-DEFAULT_SUGGEST_GAPS = (-0.3, -0.6, -0.9, -1.2, -1.5, -1.8, -2.0)
+DEFAULT_SUGGEST_GAPS = (
+    -0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7, -0.8, -0.9, -1.0,
+    -1.2, -1.5, -1.8, -2.0,
+)
 
 
 def pick_tempo_and_holds(

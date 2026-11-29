@@ -25,6 +25,43 @@ from modules.advance_collection import pad_output
 from modules.rom import is_advance_collection
 
 
+class NormalizationTests(unittest.TestCase):
+    def test_only_applies_uniform_gain_to_quiet_audio(self):
+        samples = [0.1, -0.2, 0.3]
+        rms = math.sqrt(sum(sample * sample for sample in samples) / len(samples))
+
+        normalized, gain = injector.base.normalize_loudness(samples, target_rms=0.4)
+
+        self.assertAlmostEqual(gain, 0.4 / rms)
+        for original, result in zip(samples, normalized):
+            self.assertAlmostEqual(result, original * gain)
+
+    def test_does_not_reduce_audio_already_above_target(self):
+        samples = [0.6, -0.8]
+
+        normalized, gain = injector.base.normalize_loudness(samples, target_rms=0.4)
+
+        self.assertEqual(normalized, samples)
+        self.assertEqual(gain, 1.0)
+
+    def test_silence_is_unchanged(self):
+        samples = [0.0, 0.0]
+
+        normalized, gain = injector.base.normalize_loudness(samples, target_rms=0.4)
+
+        self.assertEqual(normalized, samples)
+        self.assertEqual(gain, 1.0)
+
+
+class TempoSuggestionTests(unittest.TestCase):
+    def test_default_gaps_include_new_steps_and_preserve_existing_values(self):
+        self.assertEqual(
+            injector.base.DEFAULT_SUGGEST_GAPS,
+            (-0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7,
+             -0.8, -0.9, -1.0, -1.2, -1.5, -1.8, -2.0),
+        )
+
+
 class ConfigTests(unittest.TestCase):
     def parse(self, text):
         with tempfile.TemporaryDirectory() as tmp:
@@ -46,6 +83,11 @@ class ConfigTests(unittest.TestCase):
             (5, Path("a.wav"), 1, None, 12.4, 0.05),
             (6, Path("a.wav"), 1, 0.0, 0.0, 0.0),
         ])
+
+    def test_zero_disables_normalization(self):
+        entries = self.parse("1 a.wav 120 off\n2 b.wav 120 0\n")
+
+        self.assertEqual([entry[3] for entry in entries], [0.0, 0.0])
 
     def test_version_comes_from_repository_file(self):
         version_file = SCRIPT_DIR.parent / "VERSION"

@@ -30,7 +30,7 @@ La implementación está en `scripts/modules/`:
 | `pipeline.py` | Coordinar etapas según el perfil de ROM y publicar la salida solo al completarlas; en Collection omitir créditos y rellenar hasta 32 MiB |
 | `config.py` | Leer y validar el TXT, incluidas las columnas opcionales |
 | `audio.py` | Leer WAV, mezclar a mono, remuestrear y codificar PCM |
-| `normalization.py` | Ajustar RMS y limitar picos |
+| `normalization.py` | Aplicar ganancia uniforme hasta el RMS objetivo |
 | `tempo.py` | Calcular tempo, esperas y sugerencias de gap |
 | `loops.py` | Fundido entre final e inicio del bucle, conservando la intro |
 | `songs.py` | Construir secuencias MP2K, instrumentos y bucles PCM nativos |
@@ -70,7 +70,7 @@ ID "RUTA_WAV" TEMPO [NORMALIZACIÓN] [INICIO_BUCLE] [CROSSFADE]
 | `ID` | Canción del juego que se sustituye, en decimal o hexadecimal. |
 | `RUTA_WAV` | Ruta del WAV relativa al directorio de ejecución. Usa comillas si contiene espacios. |
 | `TEMPO` | `auto` para calcularlo o un valor entre `1` y `255` para fijarlo. Ajusta el reinicio de canciones sin bucle PCM nativo; no cambia la velocidad del audio. |
-| `NORMALIZACIÓN` | Opcional: `auto` aplica el RMS predeterminado (`0.4`), `off` desactiva la normalización y un número fija el RMS objetivo. |
+| `NORMALIZACIÓN` | Opcional: `auto` aplica el RMS predeterminado (`0.4`), `off` o `0` desactiva la normalización y un número fija el RMS objetivo. Solo aumenta pistas por debajo del objetivo. |
 | `INICIO_BUCLE` | Opcional, en segundos. La parte anterior suena una sola vez; después se repite desde ese punto hasta el final. Omitido o `0`, conserva el comportamiento basado en tempo. |
 | `CROSSFADE` | Opcional, en segundos. Mezcla el final con el inicio del bucle para suavizar la transición. Omitido o `0`, se desactiva. Requiere un inicio de bucle positivo. |
 
@@ -198,7 +198,7 @@ python3 wav_to_harmony_pause_fix.py rom-harmony.gba wav_config.txt rom-output.gb
 ```
 
 ### 7. Normalización del audio
-Las pistas modificadas sonaban con poco volumen, así que el script se encarga de normalizarlas para que suenen más altas.
+El script aplica una única ganancia uniforme a las pistas cuyo RMS está por debajo del objetivo (`0.4` por defecto). No aplica limitador ni modifica la forma de onda con saturación; si algún pico supera el rango admitido, puede recortarse al convertir a PCM de 8 bits.
 
 ### 8. Sala de guardado y prioridades
 En la sala de guardar partida suena un latido (id 43). El problema es que si sales de la sala mientras el sonido está sonando, este sigue sonando durante la transición y, al terminar, la canción que debería sonar a continuación no suena.
