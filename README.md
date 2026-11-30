@@ -77,7 +77,7 @@ File/ROM CRC32: 53F44649
 | 22 | beloved person (Lydie Erlanger's theme) | Francisco Relaño Peña |
 | 23 | successor of fate (Juste Belmont's theme) - variation | Original |
 | 24 | pitch-black door | DavSound |
-| 25 | knight head | Francisco Relaño Peña |
+| 25 | knight head | DavSound |
 | 26 | VK2K2 - Vampire Killer 2002 | Jorge Fuentes |
 | 27 | game over Simon | Castlevania III: Dracula's Curse - VRC6 |
 | 28 | I'll sell at my place (Merchant's theme) | DavSound |

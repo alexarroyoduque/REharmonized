@@ -1,5 +1,1 @@
-# 3  "../music/14 dark covenant (Death's theme) edit - old.wav" 55 0.3
-# 3  "../music/14 dark covenant (Death's theme) edit - new.wav" 66 0.3
-# 3  "../music/14 dark covenant (Death's theme) edit - new ec.wav" 66 0.3
-
-3  "../music/28 I'll sell at my place (Merchant's theme) edit.wav" 75 0.25
+1   "../music/01 title screen edit.wav" auto 0.3 11
