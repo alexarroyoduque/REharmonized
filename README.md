@@ -70,20 +70,20 @@ File/ROM CRC32: 53F44649
 | 15 | decisive battle (loop pattern A) | Good Knight Productions |
 | 16 | decisive battle (loop pattern B) | Good Knight Productions |
 | 17 | decisive battle (loop pattern C) | Good Knight Productions |
-| 18 | epilogue 1 | TheWanderingNight |
+| 18 | epilogue 1 | DavSound |
 | 19 | game over | Eithereor (The Adventure)|
 | 20 | incarnation of darkness (Dracula's theme) | VGMuseum midi |
 | 21 | old enemy | WSPursuer |
 | 22 | beloved person (Lydie Erlanger's theme) | Francisco Relaño Peña |
 | 23 | successor of fate (Juste Belmont's theme) - variation | Original |
-| 24 | pitch-black door | Patricio Herrera |
+| 24 | pitch-black door | DavSound |
 | 25 | knight head | Francisco Relaño Peña |
 | 26 | VK2K2 - Vampire Killer 2002 | Jorge Fuentes |
 | 27 | game over Simon | Castlevania III: Dracula's Curse - VRC6 |
-| 28 | I'll sell at my place (Mechant's theme) | DavSound |
+| 28 | I'll sell at my place (Merchant's theme) | DavSound |
 | 29 | Maxim Kischine's theme | Jorge Fuentes |
 | 30 | epilogue 2 (Lydie Erlanger's theme, variation) | TheWanderingNight |
-| 31 | the item collection room | DavSound |
+| 31 | the item collection room | Nostalgames_XP (Forro tribute) |
 
 ## Credits
 AlexArroyoDuque
@@ -116,6 +116,11 @@ https://youtu.be/Sht2rVI7F_w?si=PN12uiUF2yt1S9La
 
 TheWanderingNight
 https://youtu.be/taMAxjqEt4o?si=6ibJ9sYgcs9N1Al-
+
+Nostalgames_XP
+https://youtu.be/ywoTWwMBl_M?si=HCAmEwI0YPzwFUEr&t=3874
+
+https://youtu.be/LVbmQXmpP8c?si=lJXYdGTGUCFtw2GP
 
 WSPursuer
 https://youtu.be/gi74xmfdlcs?si=mFowT4Pje0LHyO8e

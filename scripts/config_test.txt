@@ -1,1 +1,5 @@
-3   "../music/08 luminous caverns edit.wav" auto auto 28.1 0.2
+# 3  "../music/14 dark covenant (Death's theme) edit - old.wav" 55 0.3
+# 3  "../music/14 dark covenant (Death's theme) edit - new.wav" 66 0.3
+# 3  "../music/14 dark covenant (Death's theme) edit - new ec.wav" 66 0.3
+
+3  "../music/28 I'll sell at my place (Merchant's theme) edit.wav" 75 0.25

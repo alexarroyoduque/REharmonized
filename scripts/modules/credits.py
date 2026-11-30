@@ -111,7 +111,7 @@ def render_credits_image() -> Image.Image:
         draw.text((SCREEN_W // 2, y + 2), line, font=body_font, fill=(120, 220, 130), anchor="ma")
         y += 10
 
-    y = SCREEN_H - 12
+    y = SCREEN_H - 13
     draw.text((SCREEN_W // 2, y), ">> PRESS START <<", font=body_font, fill=(255, 255, 255), anchor="ma")
 
     return img
