@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.4.3 (2026, december X)
-- Covers by DavSound
-- Normalization cleaned
+## 1.4.3 (2026, december 2)
+- Added covers by DavSound
+- Improved normalization
 
 ## 1.4.2 (2026, november 18)
 - Miscellaneous fixes: loops, volume, credits page.
