@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.4 (2026, december 22)
+- Improved normalization
+- The Tracks have had their high-pass filter set to 200 Hz: 02, 03, 04, 08, 09, 12, 13, 15, 16, 17, 19, 25, 26
+- The Track have had their high-pass filter set to 300 Hz: 11
+
 ## 1.4.3 (2026, december 2)
 - Added covers by DavSound
 - Improved normalization

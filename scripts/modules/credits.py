@@ -30,6 +30,7 @@ If the output path is omitted, it defaults to the input filename with
 
 from __future__ import annotations
 
+import os
 import shutil
 import struct
 import subprocess
@@ -44,11 +45,12 @@ GBA_ROM_BASE = 0x08000000
 SCREEN_W, SCREEN_H = 240, 160
 MAX_GBA_ROM_SIZE = 32 * 1024 * 1024
 
-FONT_PATH = str(Path(__file__).with_name("assets") / "NotoSans-Credits-Regular.ttf")
+DEFAULT_CREDITS_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+FONT_PATH = str(Path(os.environ.get("REHARMONIZED_CREDITS_FONT", DEFAULT_CREDITS_FONT)).expanduser())
 
 MUSIC_CREDITS = (
     "Jorge Fuentes, The Noble Demon, Tobbeh99 Music, Erik Hose, "
-    "Francisco Relano, TheWanderingNight, Nostalgames_XP, "
+    "Francisco Relaño, TheWanderingNight, Nostalgames_XP, "
     "WSPursuer, Good Knight Productions, Linqued, Eithereor, DavSound"
 )
 
@@ -75,6 +77,7 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont
 def render_credits_image() -> Image.Image:
     img = Image.new("RGB", (SCREEN_W, SCREEN_H), (8, 8, 24))
     draw = ImageDraw.Draw(img)
+    draw.fontmode = "1"
 
     title_font = ImageFont.truetype(FONT_PATH, 16)
     header_font = ImageFont.truetype(FONT_PATH, 12)
